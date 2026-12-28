@@ -3,7 +3,6 @@ package main
 import (
 	"net/http"
 	"net/http/httptest"
-	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -17,11 +16,8 @@ func anfrage(h http.Handler, methode, pfad, body string) *httptest.ResponseRecor
 }
 
 func TestAPI(t *testing.T) {
-	pfad := filepath.Join(t.TempDir(), "karten.json")
-	s, err := LadeSpeicher(pfad)
-	if err != nil {
-		t.Fatal(err)
-	}
+	pfad := filepath.Join(t.TempDir(), "karten.db")
+	s := oeffne(t, pfad, jetzt)
 	h := neuerHandler(s, fstest.MapFS{})
 
 	schritte := []struct {
@@ -47,11 +43,8 @@ func TestAPI(t *testing.T) {
 		}
 	}
 
-	neu, err := LadeSpeicher(pfad)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if k := neu.Alle(); len(k) != 1 || k[0].Intervall != 1 {
+	neu := oeffne(t, pfad, jetzt)
+	if k := alle(t, neu); len(k) != 1 || k[0].Intervall != 1 {
 		t.Fatalf("nach Neustart: %+v", k)
 	}
 
@@ -64,22 +57,12 @@ func TestAPI(t *testing.T) {
 }
 
 func TestFremdeWebseiteAbgelehnt(t *testing.T) {
-	s, _ := LadeSpeicher(filepath.Join(t.TempDir(), "karten.json"))
+	s := oeffne(t, filepath.Join(t.TempDir(), "karten.db"), jetzt)
 	r := httptest.NewRequest("POST", "/api/karten", strings.NewReader(`{"vorderseite":"a","rueckseite":"b"}`))
 	r.Header.Set("Sec-Fetch-Site", "cross-site")
 	w := httptest.NewRecorder()
 	neuerHandler(s, fstest.MapFS{}).ServeHTTP(w, r)
-	if w.Code != 403 || len(s.Alle()) != 0 {
+	if w.Code != 403 || len(alle(t, s)) != 0 {
 		t.Fatalf("Status %d", w.Code)
-	}
-}
-
-func TestBeschaedigteDatei(t *testing.T) {
-	pfad := filepath.Join(t.TempDir(), "karten.json")
-	if err := os.WriteFile(pfad, []byte("{"), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := LadeSpeicher(pfad); err == nil {
-		t.Fatal("Fehler erwartet")
 	}
 }

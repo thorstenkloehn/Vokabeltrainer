@@ -41,11 +41,8 @@ func TestLiesTextFehler(t *testing.T) {
 }
 
 func TestImportAPI(t *testing.T) {
-	pfad := filepath.Join(t.TempDir(), "karten.json")
-	s, err := LadeSpeicher(pfad)
-	if err != nil {
-		t.Fatal(err)
-	}
+	pfad := filepath.Join(t.TempDir(), "karten.db")
+	s := oeffne(t, pfad, jetzt)
 	h := neuerHandler(s, fstest.MapFS{})
 	gut := `{"stapel":"Kurs","text":"A\n{{c1::lernen::to learn}}\tx\n\nB\n{{c1::abends::in the evening}}\ty"}`
 
@@ -70,11 +67,8 @@ func TestImportAPI(t *testing.T) {
 			t.Fatalf("%s %s: %d %s", x.methode, x.pfad, w.Code, w.Body)
 		}
 	}
-	neu, err := LadeSpeicher(pfad)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if k := neu.Alle(); len(k) != 3 || k[0].Intervall != 1 || len(k[0].Zeilen) != 1 {
+	neu := oeffne(t, pfad, jetzt)
+	if k := alle(t, neu); len(k) != 3 || k[0].Intervall != 1 || len(k[0].Zeilen) != 1 {
 		t.Fatalf("nach Neustart: %+v", k)
 	}
 }

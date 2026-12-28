@@ -27,7 +27,12 @@ func neuerHandler(s *Speicher, web fs.FS) http.Handler {
 }
 
 func (s *Speicher) alleKarten(w http.ResponseWriter, r *http.Request) {
-	antworte(w, http.StatusOK, s.Alle())
+	karten, err := s.Alle()
+	if err != nil {
+		speicherFehler(w, err)
+		return
+	}
+	antworte(w, http.StatusOK, karten)
 }
 
 func (s *Speicher) neueKarte(w http.ResponseWriter, r *http.Request) {
@@ -65,7 +70,11 @@ func (s *Speicher) loescheKarte(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Speicher) naechsteKarte(w http.ResponseWriter, r *http.Request) {
-	k, ok := s.Naechste(r.URL.Query().Get("stapel"), time.Now())
+	k, ok, err := s.Naechste(r.URL.Query().Get("stapel"), time.Now())
+	if err != nil {
+		speicherFehler(w, err)
+		return
+	}
 	if !ok {
 		w.WriteHeader(http.StatusNoContent)
 		return
@@ -131,8 +140,8 @@ func speicherFehler(w http.ResponseWriter, err error) {
 		fehler(w, http.StatusNotFound, err.Error())
 		return
 	}
-	log.Println("Speichern:", err)
-	fehler(w, http.StatusInternalServerError, "Speichern fehlgeschlagen")
+	log.Println("Datenbank:", err)
+	fehler(w, http.StatusInternalServerError, "Zugriff auf die Datenbank fehlgeschlagen")
 }
 
 func (s *Speicher) importiere(w http.ResponseWriter, r *http.Request) {

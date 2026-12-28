@@ -15,13 +15,26 @@ var webDateien embed.FS
 
 func main() {
 	adresse := flag.String("adresse", "127.0.0.1:8080", "Adresse des Servers")
-	datei := flag.String("datei", "karten.json", "Datei mit den Karten")
+	datei := flag.String("datei", "karten.db", "SQLite-Datenbank mit den Karten")
+	uebernehmen := flag.String("uebernehmen", "", "frühere karten.json in eine leere Datenbank einlesen und beenden")
 	flag.Parse()
 
-	s, err := LadeSpeicher(*datei)
+	s, err := OeffneSpeicher(*datei, time.Now())
 	if err != nil {
 		log.Fatal(err)
 	}
+	if *uebernehmen != "" {
+		n, err := s.UebernehmeJSON(*uebernehmen)
+		if err != nil {
+			log.Fatal(err)
+		}
+		if err := s.Schliessen(); err != nil {
+			log.Fatal(err)
+		}
+		log.Printf("%d Karten aus %s nach %s übernommen", n, *uebernehmen, *datei)
+		return
+	}
+
 	web, err := fs.Sub(webDateien, "web")
 	if err != nil {
 		log.Fatal(err)
