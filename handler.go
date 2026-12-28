@@ -24,6 +24,7 @@ func neuerHandler(s *Speicher, l *Lauterkennung, web fs.FS) http.Handler {
 	mux.HandleFunc("GET /api/lernen", s.naechsteKarte)
 	mux.HandleFunc("POST /api/karten/{id}/bewertung", s.bewerteKarte)
 	mux.HandleFunc("POST /api/karten/{id}/aussprache", aussprache(s, l))
+	mux.HandleFunc("POST /api/lauterkennung", bereiteVor(l))
 	// Verhindert, dass fremde Webseiten im Browser Karten ändern.
 	return http.NewCrossOriginProtection().Handler(mux)
 }

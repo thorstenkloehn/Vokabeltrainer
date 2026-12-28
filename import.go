@@ -11,10 +11,20 @@ import (
 // {{c1::Antwort::Hinweis}}, danach ein Tabulator und der Zusatz.
 var luecke = regexp.MustCompile(`^\{\{c1::(.+?)::(.+?)\}\}(?:\s+(.*))?$`)
 
+// {{sprechen::Text}}, danach ein Tabulator und der Zusatz.
+var sprechluecke = regexp.MustCompile(`^\{\{(?i:sprechen)::(.+?)\}\}(?:\s+(.*))?$`)
+
 func liesZeile(zeile string) (Zeile, error) {
+	if t := sprechluecke.FindStringSubmatch(zeile); t != nil {
+		z := Zeile{Antwort: strings.TrimSpace(t[1]), Zusatz: strings.TrimSpace(t[2])}
+		if sprechtext(z.Antwort) == "" {
+			return Zeile{}, errors.New("Text zum Sprechen ist leer")
+		}
+		return z, nil
+	}
 	t := luecke.FindStringSubmatch(zeile)
 	if t == nil {
-		return Zeile{}, errors.New("erwartet {{c1::Antwort::Hinweis}}, Tabulator, Zusatz")
+		return Zeile{}, errors.New("erwartet {{c1::Antwort::Hinweis}} oder {{sprechen::Text}}, Tabulator, Zusatz")
 	}
 	z := Zeile{
 		Hinweis: strings.TrimSpace(t[2]),

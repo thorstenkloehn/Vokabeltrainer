@@ -32,12 +32,9 @@
     </div>
     <section id="sprechen" aria-labelledby="sprechenTitel" hidden>
       <h3 id="sprechenTitel">Aussprache (amerikanisch)</h3>
-      <div class="sprechzeile">
+      <div id="sprechzeile" class="sprechzeile">
         <label>Englischer Text <select id="sprechtext"></select></label>
-        <button id="aufnehmen" type="button">🎤 Aufnehmen</button>
       </div>
-      <p id="sprechstatus" role="status"></p>
-      <div id="laute"></div>
     </section>
     <p id="fertig" hidden></p>
   </section>
@@ -55,7 +52,7 @@
     <h2>Lückentexte importieren</h2>
     <form id="import">
       <label class="breit">Titel, darunter die Lücken. Vor der nächsten Karte eine Leerzeile.
-        <textarea name="text" rows="8" required spellcheck="false" placeholder="Deutsch Lernen im Kurs&#10;{{c1::der Kurs, die Kurse::course}}	course – Der Kurs beginnt am Montag.&#10;{{c1::lernen::to learn}}	to learn – Wir lernen Deutsch."></textarea>
+        <textarea name="text" rows="8" required spellcheck="false" placeholder="Deutsch Lernen im Kurs&#10;{{c1::der Kurs, die Kurse::course}}	course – Der Kurs beginnt am Montag.&#10;{{c1::lernen::to learn}}	to learn – Wir lernen Deutsch.&#10;&#10;Sprechen&#10;{{sprechen::Hello}}	Hallo"></textarea>
       </label>
       <label>Stapel (freiwillig) <input name="stapel" autocomplete="off"></label>
       <button class="haupt">Importieren</button>

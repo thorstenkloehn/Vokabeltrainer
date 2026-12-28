@@ -49,17 +49,18 @@ Das geht nur, wenn die Lauterkennung eingerichtet ist. Wie das geht, steht in de
 1. Prüfe zuerst die Karte. Darunter erscheint „Aussprache (amerikanisch)“.
 2. Wähle den **englischen** Text aus.
 3. Klicke auf „Aufnehmen“ und erlaube beim ersten Mal das Mikrofon.
-4. Sprich nur diesen Text und klicke auf „Fertig“. Nach 15 Sekunden stoppt die Aufnahme von selbst.
+4. Sprich nur diesen Text. Nach einer Sekunde Pause kommt das Ergebnis, spätestens nach 15 Sekunden.
 
 | Anzeige | Bedeutung |
 |---|---|
 | grün, `✓` | gut gesprochen |
+| grau, `…` | noch nicht erkannt (nur beim Sprechen) |
 | gelb, `eher s?` | unsicher, vielleicht klang es wie `s` |
 | rot, `eher s` | klang wie ein anderer Laut |
 | rot, `fehlt` | der Laut war nicht zu hören |
 
 - Text in Klammern sprichst du nicht mit.
-- Die Aussprache ändert nichts am Lernstand. Es zählt nur deine Bewertung mit `1` bis `4`.
+- Die Aussprache allein ändert nichts am Lernstand. Es zählt nur deine Bewertung mit `1` bis `4`.
 - Die Aufnahme bleibt auf deinem Rechner und wird nicht gespeichert.
 - Der Trainer kann sich irren. Sprich ein Wort mehrmals, bevor du einem roten Laut glaubst.
 
@@ -89,6 +90,25 @@ Zeit
 - Ist eine Zeile falsch, nennt der Trainer ihre Nummer und importiert nichts.
 
 Mit einem **Stapel** kannst du Karten ordnen, zum Beispiel „Kapitel 1“. Er ist freiwillig.
+
+### Sprechen üben
+
+Mit `{{sprechen::Text}}` legst du einen englischen Text zum Sprechen an.
+Danach dürfen ein Tabulator und die Übersetzung stehen:
+
+```text
+Begrüßung
+{{sprechen::Hello}}	Hallo
+{{sprechen::How are you?}}	Wie geht es dir?
+```
+
+- Klicke auf „Aufnehmen“ und sprich. **Schon beim Sprechen** werden erkannte Laute grün.
+- Nach einer Sekunde Pause kommt das Ergebnis von selbst. Du kannst auch auf „Fertig“ klicken.
+- „Gehört“ zeigt die Laute, die das Modell erkannt hat, unabhängig vom Text.
+- Sind alle Texte einer reinen Sprechkarte gesprochen, erscheinen die Tasten zum Bewerten.
+- Die Übersetzung siehst du erst danach.
+- Schreibe **englischen** Text. Deutsche Wörter würden wie englische bewertet.
+- Du kannst `{{c1::…}}` und `{{sprechen::…}}` auf einer Karte mischen. Dann klickst du am Ende auf „Prüfen“.
 
 ### Text formatieren
 

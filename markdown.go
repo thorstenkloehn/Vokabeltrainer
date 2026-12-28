@@ -46,12 +46,13 @@ type zeileAnsicht struct {
 	Zeile
 	HinweisHTML string `json:"hinweisHtml"`
 	ZusatzHTML  string `json:"zusatzHtml,omitempty"`
+	Sprechen    bool   `json:"sprechen,omitempty"`
 }
 
 func ansicht(k Karte) karteAnsicht {
 	a := karteAnsicht{Karte: k, VorderseiteHTML: alsHTML(k.Vorderseite)}
 	for _, z := range k.Zeilen {
-		a.Zeilen = append(a.Zeilen, zeileAnsicht{z, alsHTML(z.Hinweis), alsHTML(z.Zusatz)})
+		a.Zeilen = append(a.Zeilen, zeileAnsicht{z, alsHTML(z.Hinweis), alsHTML(z.Zusatz), z.Sprechen()})
 	}
 	return a
 }

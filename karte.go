@@ -19,12 +19,15 @@ const (
 	Einfach = 4
 )
 
-// Zeile ist eine einzutippende Lücke einer Karte.
+// Zeile ist eine einzutippende Lücke einer Karte. Ohne Hinweis ist sie ein
+// englischer Text, den man sprechen soll.
 type Zeile struct {
 	Hinweis string `json:"hinweis"`
 	Antwort string `json:"antwort"`
 	Zusatz  string `json:"zusatz,omitempty"` // erst nach dem Prüfen sichtbar
 }
+
+func (z Zeile) Sprechen() bool { return z.Hinweis == "" }
 
 // Karte ist eine Vokabel oder ein Lückentext mit ihrem Lernstand.
 type Karte struct {

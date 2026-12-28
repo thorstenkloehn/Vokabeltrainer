@@ -191,7 +191,7 @@ Lernenden wurde nicht gemessen. Die Grenzen stehen am Anfang von `aussprache.go`
 | `main.go` | Start und Einstellungen |
 | `handler.go` | Anfragen aus dem Browser |
 | `karte.go` | berechnet, wann eine Karte wiederkommt |
-| `import.go` | liest Lückentexte |
+| `import.go` | liest Lückentexte und Texte zum Sprechen |
 | `speicher.go` | Datenbank und Sicherungen |
 | `markdown.go` | formatiert Kartentexte mit goldmark |
 | `laute.go` | startet die Lauterkennung und liest WAV-Dateien |

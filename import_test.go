@@ -72,3 +72,21 @@ func TestImportAPI(t *testing.T) {
 		t.Fatalf("nach Neustart: %+v", k)
 	}
 }
+
+func TestSprechzeile(t *testing.T) {
+	k, err := liesText("Sprechen\n{{sprechen::Hello}}\tHallo\n{{c1::lernen::to learn}}\n{{Sprechen::How are you?}}", "", jetzt)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := ansicht(k[0]).Zeilen
+	if len(a) != 3 || !a[0].Sprechen || a[0].Antwort != "Hello" || a[0].Zusatz != "Hallo" ||
+		a[1].Sprechen || !a[2].Sprechen || a[2].Antwort != "How are you?" {
+		t.Errorf("%+v", a)
+	}
+	if text, ok := kartentext(k[0], "antwort", "2"); !ok || text != "How are you?" {
+		t.Errorf("%q %v", text, ok)
+	}
+	if _, err := liesText("A\n{{sprechen::(leer)}}", "", jetzt); err == nil {
+		t.Error("ohne Text: Fehler erwartet")
+	}
+}

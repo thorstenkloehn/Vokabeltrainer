@@ -322,6 +322,7 @@ func zerlege(schrift string, laute []string) [][]int {
 type ausspracheErgebnis struct {
 	Text    string       `json:"text"`
 	Woerter [][]Lautnote `json:"woerter"`
+	Gehoert []string     `json:"gehoert"` // erkannte Laute, unabhängig vom Text
 }
 
 // bewerteAussprache vergleicht eine Aufnahme mit dem englischen Text.
@@ -339,6 +340,7 @@ func (l *Lauterkennung) bewerteAussprache(text string, ton []float32) (aussprach
 	if err != nil {
 		return e, err
 	}
+	e.Gehoert = dekodiere(logits, l.laute)
 	noten, err := bewerteLaute(logits, slices.Concat(woerter...), l.laute)
 	if err != nil {
 		return e, err
@@ -437,4 +439,16 @@ func lautstaerke(ton []float32) float64 {
 		summe += float64(x) * float64(x)
 	}
 	return math.Sqrt(summe / float64(len(ton)))
+}
+
+// bereiteVor lädt das Modell, damit die erste Aufnahme nicht darauf wartet.
+func bereiteVor(l *Lauterkennung) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if l != nil {
+			if _, err := l.Logits(make([]float32, abtastrate/5)); err != nil {
+				log.Println("Lauterkennung laden:", err)
+			}
+		}
+		w.WriteHeader(http.StatusNoContent)
+	}
 }
