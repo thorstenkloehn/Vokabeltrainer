@@ -59,7 +59,7 @@ Die Weboberfläche aus `web/` steckt mit im Programm. Zum Weitergeben reicht die
 
 In `vendor/` liegt der Quellcode aller fremden Pakete, die das Programm braucht:
 das SQLite-Paket `modernc.org/sqlite` mit dessen Abhängigkeiten und das Markdown-Paket
-`github.com/yuin/goldmark`. goldmark ist vorbereitet, wird aber noch nicht benutzt.
+`github.com/yuin/goldmark`, das die Texte der Karten formatiert.
 
 - **Bauen ohne Internet:** `go build` nimmt die Pakete aus `vendor`, statt sie herunterzuladen.
   Nur Go selbst muss installiert sein.
@@ -131,6 +131,6 @@ Kommt keine Ausgabe, ist alles in Ordnung. Sonst nennt der Befehl die Pakete, di
 | `karte.go` | berechnet, wann eine Karte wiederkommt |
 | `import.go` | liest Lückentexte |
 | `speicher.go` | Datenbank und Sicherungen |
-| `abhaengigkeiten.go` | hält goldmark in `vendor/`, bis eigener Code es importiert; wird nicht mitgebaut |
+| `markdown.go` | formatiert Kartentexte mit goldmark |
 | `web/` | die Oberfläche im Browser |
 | `vendor/` | Quellcode der fremden Pakete |

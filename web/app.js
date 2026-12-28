@@ -41,6 +41,13 @@ function neuesElement(name, klasse, text = "") {
   return e;
 }
 
+// Nur für die Felder mit der Endung Html: Der Server hat sie schon entschärft.
+function ausHtml(name, klasse, html) {
+  const e = neuesElement(name, klasse);
+  e.innerHTML = html;
+  return e;
+}
+
 function zeigeKarte(karte) {
   aktuelle = karte;
   el("abfrage").hidden = !karte;
@@ -48,7 +55,7 @@ function zeigeKarte(karte) {
   el("noten").hidden = true;
   el("pruefen").hidden = false;
   el("ergebnis").textContent = "";
-  el("titel").textContent = karte ? karte.vorderseite : "";
+  el("titel").innerHTML = karte ? karte.vorderseiteHtml : "";
   el("zeilen").replaceChildren(...(karte ? zeilenVon(karte) : []).map((z) => {
     const zeile = neuesElement("div", "zeile");
     const label = neuesElement("label", "");
@@ -56,7 +63,7 @@ function zeigeKarte(karte) {
     feld.lang = "de";
     feld.spellcheck = false;
     feld.autocapitalize = "off";
-    if (z.hinweis) label.append(neuesElement("span", "hinweis", z.hinweis));
+    if (z.hinweis) label.append(ausHtml("span", "hinweis", z.hinweisHtml));
     else feld.setAttribute("aria-label", "Antwort");
     const spiegel = neuesElement("span", "spiegel");
     spiegel.setAttribute("aria-hidden", "true");
@@ -120,7 +127,7 @@ function pruefe() {
   let richtige = 0;
   let verbesserte = 0;
   felder().forEach((feld, i) => {
-    const { antwort, zusatz } = zeilen[i];
+    const { antwort, zusatzHtml } = zeilen[i];
     const richtig = vereinfache(feld.value) === vereinfache(antwort);
     if (richtig) richtige++;
     if (richtig && feld.dataset.verbessert) verbesserte++;
@@ -129,7 +136,7 @@ function pruefe() {
     zeile.classList.toggle("richtig", richtig);
     zeile.classList.toggle("falsch", !richtig);
     zeile.append(neuesElement("p", "loesung", richtig ? `✓ ${antwort}` : `✗ Richtig ist: ${antwort}`));
-    if (zusatz) zeile.append(neuesElement("p", "zusatz", zusatz));
+    if (zusatzHtml) zeile.append(ausHtml("p", "zusatz", zusatzHtml));
   });
   el("ergebnis").textContent = `${richtige} von ${zeilen.length} richtig`
     + (verbesserte ? `, ${verbesserte} davon verbessert` : "");
@@ -159,15 +166,16 @@ function zeigeListe(karten) {
     : "Noch keine Karten. Lege unten deine erste an.";
   el("liste").replaceChildren(...karten.map((k) => {
     const text = document.createElement("div");
+    const titel = ausHtml("span", "", k.vorderseiteHtml);
     const inhalt = k.zeilen ? `${k.zeilen.length} Lücken` : k.rueckseite;
-    text.textContent = `${k.vorderseite} – ${inhalt}`;
+    text.append(titel, ` – ${inhalt}`);
     const info = document.createElement("small");
     info.textContent = zeitpunkt(k);
     text.append(info);
 
     const knopf = document.createElement("button");
     knopf.textContent = "Löschen";
-    knopf.setAttribute("aria-label", `${k.vorderseite} löschen`);
+    knopf.setAttribute("aria-label", `${titel.textContent} löschen`);
     knopf.onclick = () => {
       // Erster Klick fragt nach, zweiter löscht.
       if (!knopf.dataset.sicher) {

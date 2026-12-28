@@ -32,7 +32,11 @@ func (s *Speicher) alleKarten(w http.ResponseWriter, r *http.Request) {
 		speicherFehler(w, err)
 		return
 	}
-	antworte(w, http.StatusOK, karten)
+	ansichten := make([]karteAnsicht, len(karten))
+	for i, k := range karten {
+		ansichten[i] = ansicht(k)
+	}
+	antworte(w, http.StatusOK, ansichten)
 }
 
 func (s *Speicher) neueKarte(w http.ResponseWriter, r *http.Request) {
@@ -54,7 +58,7 @@ func (s *Speicher) neueKarte(w http.ResponseWriter, r *http.Request) {
 		speicherFehler(w, err)
 		return
 	}
-	antworte(w, http.StatusCreated, k)
+	antworte(w, http.StatusCreated, ansicht(k))
 }
 
 func (s *Speicher) loescheKarte(w http.ResponseWriter, r *http.Request) {
@@ -79,7 +83,7 @@ func (s *Speicher) naechsteKarte(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
-	antworte(w, http.StatusOK, k)
+	antworte(w, http.StatusOK, ansicht(k))
 }
 
 func (s *Speicher) bewerteKarte(w http.ResponseWriter, r *http.Request) {
@@ -102,7 +106,7 @@ func (s *Speicher) bewerteKarte(w http.ResponseWriter, r *http.Request) {
 		speicherFehler(w, err)
 		return
 	}
-	antworte(w, http.StatusOK, k)
+	antworte(w, http.StatusOK, ansicht(k))
 }
 
 func liesID(w http.ResponseWriter, r *http.Request) (int, bool) {

@@ -47,6 +47,8 @@ textarea { resize: vertical; }
 #fertig { text-align: center; }
 #abfrage { display: block; }
 #titel { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.25; }
+#titel strong { color: var(--akzent); } /* der Titel ist schon fett */
+code { font-family: ui-monospace, monospace; font-size: .9em; padding: .1em .3em; border-radius: .25rem; background: var(--grund); }
 .zeile { padding: .5rem 0; }
 .zeile label { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-items: center; gap: .25rem 1rem; }
 .hinweis { color: var(--text); }

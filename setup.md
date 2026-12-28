@@ -67,6 +67,20 @@ Zeit
 
 Mit einem **Stapel** kannst du Karten ordnen, zum Beispiel „Kapitel 1“. Er ist freiwillig.
 
+### Text formatieren
+
+Titel (Vorderseite), Hinweise und Beispielsätze kannst du mit Markdown gestalten:
+
+| Du schreibst | Du siehst |
+|---|---|
+| `**der** Kurs` | **der** Kurs |
+| `to *learn*` | to *learn* |
+| `` `sein` + Partizip `` | `sein` + Partizip |
+| `\*kein Markdown\*` | \*kein Markdown\* |
+
+- **Antworten bleiben ohne Formatierung**, weil du sie genau so eintippen musst.
+- Links, Bilder, Listen und HTML werden nicht umgewandelt. Sie erscheinen so, wie du sie schreibst.
+
 ### Eine Karte löschen
 
 Klicke in der Liste auf „Löschen“ und dann auf „Wirklich löschen?“.
