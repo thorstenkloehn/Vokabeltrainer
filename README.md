@@ -132,6 +132,16 @@ Modell und Runtime liegen nicht im Repository, weil sie zu groß sind.
      https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz
    ```
 
+   Falls das Modell bei Hugging Face nicht erreichbar ist, liegen dieselben Dateien im
+   [Release `modell-v1`](https://github.com/thorstenkloehn/Vokabeltrainer/releases/tag/modell-v1)
+   (Lizenz des Modells: Apache 2.0):
+
+   ```sh
+   U=https://github.com/thorstenkloehn/Vokabeltrainer/releases/download/modell-v1
+   curl -fL -o modelle/model.onnx "$U/model.onnx"
+   curl -fL -o modelle/vocab.json "$U/vocab.json"
+   ```
+
 2. Prüfsummen vergleichen. Beide Zeilen müssen mit `OK` enden:
 
    ```sh
