@@ -1,0 +1,104 @@
+1. Begrüßung
+{{sprechen::Hello}}	Hallo
+{{sprechen::Good morning}}	Guten Morgen
+{{sprechen::How are you?}}	Wie geht es dir?
+{{sprechen::I'm fine, thank you}}	Mir geht es gut, danke
+{{sprechen::Nice to meet you}}	Schön, dich kennenzulernen
+
+2. Sich vorstellen
+{{sprechen::My name is Anna}}	Ich heiße Anna
+{{sprechen::I'm from Germany}}	Ich komme aus Deutschland
+{{sprechen::I live in a small town}}	Ich wohne in einer kleinen Stadt
+{{sprechen::I'm learning English}}	Ich lerne Englisch
+{{sprechen::What do you do?}}	Was machst du beruflich?
+
+3. Laut θ: th ohne Stimme (Zunge zwischen die Zähne)
+{{sprechen::think}}	denken
+{{sprechen::three}}	drei
+{{sprechen::mouth}}	Mund
+{{sprechen::thank you}}	danke
+{{sprechen::I think it's Thursday}}	Ich glaube, es ist Donnerstag
+
+4. Laut ð: th mit Stimme (Zunge zwischen die Zähne, summen)
+{{sprechen::this}}	dieser, diese, dieses
+{{sprechen::mother}}	Mutter
+{{sprechen::weather}}	Wetter
+{{sprechen::they are there}}	Sie sind dort
+{{sprechen::This is my brother}}	Das ist mein Bruder
+
+5. Laut w: runde Lippen, kein deutsches w
+{{sprechen::water}}	Wasser
+{{sprechen::window}}	Fenster
+{{sprechen::we want}}	wir wollen
+{{sprechen::Where were you?}}	Wo warst du?
+{{sprechen::We will wait}}	Wir werden warten
+
+6. Laut v: Zähne auf die Unterlippe
+{{sprechen::very}}	sehr
+{{sprechen::seven}}	sieben
+{{sprechen::village}}	Dorf
+{{sprechen::I love music}}	Ich liebe Musik
+{{sprechen::We have a very good view}}	Wir haben eine sehr gute Aussicht
+
+7. Laut ɹ: amerikanisches r (Zunge berührt nichts)
+{{sprechen::red}}	rot
+{{sprechen::right}}	richtig, rechts
+{{sprechen::car}}	Auto
+{{sprechen::girl}}	Mädchen
+{{sprechen::The bird is on the car}}	Der Vogel ist auf dem Auto
+
+8. Laute æ und ɛ
+{{sprechen::bad}}	schlecht
+{{sprechen::bed}}	Bett
+{{sprechen::man}}	Mann
+{{sprechen::men}}	Männer
+{{sprechen::That man is my best friend}}	Dieser Mann ist mein bester Freund
+
+9. Laute iː und ɪ: lang und kurz
+{{sprechen::sheep}}	Schaf
+{{sprechen::ship}}	Schiff
+{{sprechen::leave}}	verlassen
+{{sprechen::eat}}	essen
+{{sprechen::It is his ship}}	Es ist sein Schiff
+
+10. Am Wortende stimmhaft bleiben
+{{sprechen::dog}}	Hund
+{{sprechen::bag}}	Tasche
+{{sprechen::job}}	Arbeit
+{{sprechen::eyes}}	Augen
+{{sprechen::The dog is on the bed}}	Der Hund ist auf dem Bett
+
+11. Amerikanisches weiches t (Laut ɾ)
+{{sprechen::better}}	besser
+{{sprechen::city}}	Stadt
+{{sprechen::a little later}}	etwas später
+{{sprechen::What a pretty city}}	Was für eine hübsche Stadt
+{{sprechen::I need a bottle of water}}	Ich brauche eine Flasche Wasser
+
+12. Im Café
+{{sprechen::A coffee, please}}	Einen Kaffee, bitte
+{{sprechen::Can I have the menu?}}	Kann ich die Speisekarte haben?
+{{sprechen::I'd like a sandwich}}	Ich hätte gern ein Sandwich
+{{sprechen::How much is it?}}	Wie viel kostet das?
+{{sprechen::Can I pay by card?}}	Kann ich mit Karte zahlen?
+
+13. Nach dem Weg fragen
+{{sprechen::Can you help me?}}	Kannst du mir helfen?
+{{sprechen::Where is the train station?}}	Wo ist der Bahnhof?
+{{sprechen::Go straight ahead}}	Geh geradeaus
+{{sprechen::Turn left at the corner}}	Bieg an der Ecke links ab
+{{sprechen::Thanks for your help}}	Danke für deine Hilfe
+
+14. Alltag
+{{sprechen::What time is it?}}	Wie spät ist es?
+{{sprechen::I get up at seven}}	Ich stehe um sieben auf
+{{sprechen::I work with my friends}}	Ich arbeite mit meinen Freunden
+{{sprechen::I don't understand}}	Ich verstehe nicht
+{{sprechen::Could you say that again, please?}}	Könntest du das bitte noch einmal sagen?
+
+15. Verabschiedung
+{{sprechen::Goodbye}}	Auf Wiedersehen
+{{sprechen::See you tomorrow}}	Bis morgen
+{{sprechen::Have a nice day}}	Einen schönen Tag noch
+{{sprechen::Take care}}	Pass auf dich auf
+{{sprechen::It was good to see you}}	Es war schön, dich zu sehen
