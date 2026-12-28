@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vokabeltrainer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Vokabeltrainer</h1>
+  <p id="status"></p>
+</header>
+<main>
+  <p id="fehler" role="alert" hidden></p>
+
+  <label id="wahl" hidden>Stapel <select id="stapel"></select></label>
+
+  <section aria-label="Lernen">
+    <form id="abfrage" autocomplete="off" hidden>
+      <h2 id="titel"></h2>
+      <div id="zeilen"></div>
+      <p id="ergebnis" role="status"></p>
+      <button id="pruefen" class="haupt">Prüfen <kbd>Enter</kbd></button>
+    </form>
+    <div id="noten" hidden>
+      <button data-note="1">Nochmal <kbd>1</kbd></button>
+      <button data-note="2">Schwer <kbd>2</kbd></button>
+      <button data-note="3">Gut <kbd>3</kbd></button>
+      <button data-note="4">Einfach <kbd>4</kbd></button>
+    </div>
+    <p id="fertig" hidden></p>
+  </section>
+
+  <section>
+    <h2 id="neuTitel">Neue Karte</h2>
+    <form id="neu">
+      <label>Vorderseite <input name="vorderseite" required autocomplete="off"></label>
+      <label>Rückseite <input name="rueckseite" required autocomplete="off"></label>
+      <button class="haupt">Hinzufügen</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Lückentexte importieren</h2>
+    <form id="import">
+      <label class="breit">Titel, darunter die Lücken. Vor der nächsten Karte eine Leerzeile.
+        <textarea name="text" rows="8" required spellcheck="false" placeholder="Deutsch Lernen im Kurs&#10;{{c1::der Kurs, die Kurse::course}}	course – Der Kurs beginnt am Montag.&#10;{{c1::lernen::to learn}}	to learn – Wir lernen Deutsch."></textarea>
+      </label>
+      <label>Stapel (freiwillig) <input name="stapel" autocomplete="off"></label>
+      <button class="haupt">Importieren</button>
+      <p id="importErgebnis" class="breit" role="status"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Karten</h2>
+    <ul id="liste"></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "naechsteId": 10,
+  "karten": [
+    {
+      "id": 1,
+      "vorderseite": "start",
+      "rueckseite": "start",
+      "faktor": 2.65,
+      "intervall": 4,
+      "wiederholung": 1,
+      "faellig": "2027-01-01T00:00:00+01:00"
+    },
+    {
+      "id": 2,
+      "vorderseite": "course",
+      "rueckseite": "der Kurs, die Kurse",
+      "zusatz": "course – Der Kurs beginnt am Montag.",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.65,
+      "intervall": 4,
+      "wiederholung": 1,
+      "faellig": "2027-01-01T00:00:00+01:00"
+    },
+    {
+      "id": 3,
+      "vorderseite": "lesson",
+      "rueckseite": "die Lektion, die Lektionen",
+      "zusatz": "lesson – Die Lektion ist kurz.",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.3,
+      "intervall": 0,
+      "wiederholung": 0,
+      "faellig": "2026-12-28T04:10:12.70443527+01:00"
+    },
+    {
+      "id": 4,
+      "vorderseite": "task, exercise",
+      "rueckseite": "die Aufgabe, die Aufgaben",
+      "zusatz": "task, exercise – Die Aufgabe ist leicht.",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.5,
+      "intervall": 1,
+      "wiederholung": 1,
+      "faellig": "2026-12-29T00:00:00+01:00"
+    },
+    {
+      "id": 5,
+      "vorderseite": "solution",
+      "rueckseite": "die Lösung, die Lösungen",
+      "zusatz": "solution – Die Lösung ist richtig.",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.5,
+      "intervall": 0,
+      "wiederholung": 0,
+      "faellig": "2026-12-28T03:59:02.199372578+01:00"
+    },
+    {
+      "id": 6,
+      "vorderseite": "to learn",
+      "rueckseite": "lernen",
+      "zusatz": "to learn – Wir lernen Deutsch.",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.5,
+      "intervall": 0,
+      "wiederholung": 0,
+      "faellig": "2026-12-28T03:59:02.199372578+01:00"
+    },
+    {
+      "id": 7,
+      "vorderseite": "to write",
+      "rueckseite": "schreiben",
+      "zusatz": "to write – Anna schreibt eine E-Mail.",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.5,
+      "intervall": 0,
+      "wiederholung": 0,
+      "faellig": "2026-12-28T03:59:02.199372578+01:00"
+    },
+    {
+      "id": 8,
+      "vorderseite": "in the evening (regularly)",
+      "rueckseite": "abends",
+      "zusatz": "in the evening (regularly) – Abends lese ich ein Buch.",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.5,
+      "intervall": 0,
+      "wiederholung": 0,
+      "faellig": "2026-12-28T03:59:02.199372578+01:00"
+    },
+    {
+      "id": 9,
+      "vorderseite": "at home",
+      "rueckseite": "zu Hause",
+      "zusatz": "at home – Paul ist zu Hause",
+      "stapel": "Deutsch Lernen im Kurs",
+      "luecke": true,
+      "faktor": 2.5,
+      "intervall": 0,
+      "wiederholung": 0,
+      "faellig": "2026-12-28T03:59:02.199372578+01:00"
+    }
+  ]
+}

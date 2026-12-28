@@ -1,0 +1,65 @@
+{
+  "naechsteId": 11,
+  "karten": [
+    {
+      "id": 1,
+      "vorderseite": "start",
+      "rueckseite": "start",
+      "faktor": 2.65,
+      "intervall": 4,
+      "wiederholung": 1,
+      "faellig": "2027-01-01T00:00:00+01:00"
+    },
+    {
+      "id": 10,
+      "vorderseite": "Deutsch Lernen im Kurs",
+      "rueckseite": "",
+      "zeilen": [
+        {
+          "hinweis": "course",
+          "antwort": "der Kurs, die Kurse",
+          "zusatz": "course – Der Kurs beginnt am Montag."
+        },
+        {
+          "hinweis": "lesson",
+          "antwort": "die Lektion, die Lektionen",
+          "zusatz": "lesson – Die Lektion ist kurz."
+        },
+        {
+          "hinweis": "task, exercise",
+          "antwort": "die Aufgabe, die Aufgaben",
+          "zusatz": "task, exercise – Die Aufgabe ist leicht."
+        },
+        {
+          "hinweis": "solution",
+          "antwort": "die Lösung, die Lösungen",
+          "zusatz": "solution – Die Lösung ist richtig."
+        },
+        {
+          "hinweis": "to learn",
+          "antwort": "lernen",
+          "zusatz": "to learn – Wir lernen Deutsch."
+        },
+        {
+          "hinweis": "to write",
+          "antwort": "schreiben",
+          "zusatz": "to write – Anna schreibt eine E-Mail."
+        },
+        {
+          "hinweis": "in the evening (regularly)",
+          "antwort": "abends",
+          "zusatz": "in the evening (regularly) – Abends lese ich ein Buch."
+        },
+        {
+          "hinweis": "at home",
+          "antwort": "zu Hause",
+          "zusatz": "at home – Paul ist zu Hause."
+        }
+      ],
+      "faktor": 2.5,
+      "intervall": 0,
+      "wiederholung": 0,
+      "faellig": "2026-12-28T04:04:06.44847063+01:00"
+    }
+  ]
+}
