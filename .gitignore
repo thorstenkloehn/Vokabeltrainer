@@ -1,0 +1,9 @@
+# Eigene Karten und Lernverlauf
+/*.db
+/*.db-journal
+/karten.json
+/karten.json.bak
+/sicherung/
+
+# Fertiges Programm
+/vokabeltrainer
