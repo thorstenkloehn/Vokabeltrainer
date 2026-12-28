@@ -3,6 +3,7 @@
 - Schreibe **keine Python-Skripte** und nutze **kein Node.js/npm**.
 - Nutze für einfache Skripte und Hooks ausschließlich **POSIX-Shell (`#!/bin/sh`)**.
 - Nutze für komplexere Logik, JSON-Verarbeitung oder MCP-Server ausschließlich **Go, Rust, C++ oder C** mit der jeweiligen Standardbibliothek (ohne externe Frameworks oder Pakete).
+  - **Ausnahme für den Vokabeltrainer:** Die Go-Pakete `modernc.org/sqlite` (Datenbank) und `github.com/yuin/goldmark` (Markdown) sind erlaubt, samt ihren Abhängigkeiten. Sie kommen ohne cgo aus und liegen in `vendor/`.
 - Kompiliere ausführbare Dateien nach Möglichkeit statisch und für maximale x86-64-Kompatibilität:
   - **Go** (ohne cgo):
     ```sh
