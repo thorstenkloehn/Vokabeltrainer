@@ -18,7 +18,7 @@ func anfrage(h http.Handler, methode, pfad, body string) *httptest.ResponseRecor
 func TestAPI(t *testing.T) {
 	pfad := filepath.Join(t.TempDir(), "karten.db")
 	s := oeffne(t, pfad, jetzt)
-	h := neuerHandler(s, fstest.MapFS{})
+	h := neuerHandler(s, nil, fstest.MapFS{})
 
 	schritte := []struct {
 		methode, pfad, body string
@@ -61,7 +61,7 @@ func TestFremdeWebseiteAbgelehnt(t *testing.T) {
 	r := httptest.NewRequest("POST", "/api/karten", strings.NewReader(`{"vorderseite":"a","rueckseite":"b"}`))
 	r.Header.Set("Sec-Fetch-Site", "cross-site")
 	w := httptest.NewRecorder()
-	neuerHandler(s, fstest.MapFS{}).ServeHTTP(w, r)
+	neuerHandler(s, nil, fstest.MapFS{}).ServeHTTP(w, r)
 	if w.Code != 403 || len(alle(t, s)) != 0 {
 		t.Fatalf("Status %d", w.Code)
 	}

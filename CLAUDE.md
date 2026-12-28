@@ -4,6 +4,7 @@
 - Nutze für einfache Skripte und Hooks ausschließlich **POSIX-Shell (`#!/bin/sh`)**.
 - Nutze für komplexere Logik, JSON-Verarbeitung oder MCP-Server ausschließlich **Go, Rust, C++ oder C** mit der jeweiligen Standardbibliothek (ohne externe Frameworks oder Pakete).
   - **Ausnahme für den Vokabeltrainer:** Die Go-Pakete `modernc.org/sqlite` (Datenbank) und `github.com/yuin/goldmark` (Markdown) sind erlaubt, samt ihren Abhängigkeiten. Sie kommen ohne cgo aus und liegen in `vendor/`.
+  - **Ausnahme für die Lauterkennung:** Das C++-Programm in `lauterkennung/` darf die ONNX Runtime von Microsoft benutzen und muss deshalb nicht statisch sein. Für die richtige Aussprache darf Go das installierte Programm `espeak-ng` aufrufen.
 - Kompiliere ausführbare Dateien nach Möglichkeit statisch und für maximale x86-64-Kompatibilität:
   - **Go** (ohne cgo):
     ```sh

@@ -35,7 +35,7 @@ func TestAlsHTML(t *testing.T) {
 }
 
 func TestAPILiefertHTML(t *testing.T) {
-	h := neuerHandler(oeffne(t, filepath.Join(t.TempDir(), "karten.db"), jetzt), fstest.MapFS{})
+	h := neuerHandler(oeffne(t, filepath.Join(t.TempDir(), "karten.db"), jetzt), nil, fstest.MapFS{})
 	text := "Im *Kurs*\n{{c1::der **Kurs**::the **course**}}\tDer *Kurs* beginnt."
 	body, _ := json.Marshal(map[string]string{"text": text})
 	if w := anfrage(h, "POST", "/api/import", string(body)); w.Code != 200 {

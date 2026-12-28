@@ -13,7 +13,8 @@ import (
 
 const maxAnfrage = 1 << 20 // Bytes
 
-func neuerHandler(s *Speicher, web fs.FS) http.Handler {
+// Ohne Lauterkennung (nil) geht alles außer der Aussprache.
+func neuerHandler(s *Speicher, l *Lauterkennung, web fs.FS) http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("GET /", http.FileServerFS(web))
 	mux.HandleFunc("GET /api/karten", s.alleKarten)
@@ -22,6 +23,7 @@ func neuerHandler(s *Speicher, web fs.FS) http.Handler {
 	mux.HandleFunc("DELETE /api/karten/{id}", s.loescheKarte)
 	mux.HandleFunc("GET /api/lernen", s.naechsteKarte)
 	mux.HandleFunc("POST /api/karten/{id}/bewertung", s.bewerteKarte)
+	mux.HandleFunc("POST /api/karten/{id}/aussprache", aussprache(s, l))
 	// Verhindert, dass fremde Webseiten im Browser Karten ändern.
 	return http.NewCrossOriginProtection().Handler(mux)
 }

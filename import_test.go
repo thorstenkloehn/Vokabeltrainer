@@ -43,7 +43,7 @@ func TestLiesTextFehler(t *testing.T) {
 func TestImportAPI(t *testing.T) {
 	pfad := filepath.Join(t.TempDir(), "karten.db")
 	s := oeffne(t, pfad, jetzt)
-	h := neuerHandler(s, fstest.MapFS{})
+	h := neuerHandler(s, nil, fstest.MapFS{})
 	gut := `{"stapel":"Kurs","text":"A\n{{c1::lernen::to learn}}\tx\n\nB\n{{c1::abends::in the evening}}\ty"}`
 
 	schritte := []struct {

@@ -6,10 +6,11 @@ let stapel = ""; // leer: alle Stapel
 let timer;
 
 async function api(methode, pfad, daten) {
+  const roh = daten instanceof ArrayBuffer;
   const antwort = await fetch("/api/" + pfad, {
     method: methode,
-    headers: daten ? { "Content-Type": "application/json" } : {},
-    body: daten ? JSON.stringify(daten) : undefined,
+    headers: daten ? { "Content-Type": roh ? "application/octet-stream" : "application/json" } : {},
+    body: daten && !roh ? JSON.stringify(daten) : daten,
   });
   if (antwort.status === 204) return null;
   const inhalt = await antwort.json();
@@ -53,6 +54,8 @@ function zeigeKarte(karte) {
   el("abfrage").hidden = !karte;
   el("fertig").hidden = !!karte;
   el("noten").hidden = true;
+  el("sprechen").hidden = true;
+  verwerfeAufnahme();
   el("pruefen").hidden = false;
   el("ergebnis").textContent = "";
   el("titel").innerHTML = karte ? karte.vorderseiteHtml : "";
@@ -142,6 +145,7 @@ function pruefe() {
     + (verbesserte ? `, ${verbesserte} davon verbessert` : "");
   el("pruefen").hidden = true;
   el("noten").hidden = false;
+  zeigeSprechen(aktuelle);
   // Der Vorschlag hat den Fokus, Enter übernimmt ihn.
   let vorschlag = 3;
   if (richtige < zeilen.length) vorschlag = 1;
@@ -292,6 +296,143 @@ el("import").onsubmit = (e) => {
     await aktualisiere();
     el("importErgebnis").textContent = `${neu} neu, ${uebersprungen} schon vorhanden`;
   });
+};
+
+// --- Aussprache ---
+
+const MAX_AUFNAHME = 15e3; // Millisekunden
+let aufnahme = null; // laufende Aufnahme
+let sprechfeld = "hinweis"; // zuletzt gewählte Seite, gilt auch für die nächste Karte
+
+// Welche Seite Englisch ist, weiß nur der Lernende. Deshalb stehen alle zur Wahl.
+function zeigeSprechen(karte) {
+  const auswahl = karte.zeilen
+    ? ["hinweis", "antwort"].flatMap((feld) => karte.zeilen.map((z, i) =>
+      new Option(feld === "hinweis" ? ausHtml("span", "", z.hinweisHtml).textContent : z.antwort, `${feld}:${i}`)))
+    : [
+      new Option(ausHtml("span", "", karte.vorderseiteHtml).textContent, "vorderseite:"),
+      new Option(karte.rueckseite, "rueckseite:"),
+    ];
+  el("sprechtext").replaceChildren(...auswahl);
+  const wie = auswahl.find((o) => o.value.startsWith(sprechfeld + ":"));
+  if (wie) wie.selected = true;
+  leereSprechen();
+  el("sprechen").hidden = false;
+}
+
+function leereSprechen(text = "") {
+  el("sprechstatus").textContent = text;
+  el("laute").replaceChildren();
+}
+
+function zeigeAufnahme(laeuft) {
+  el("aufnehmen").textContent = laeuft ? "■ Fertig" : "🎤 Aufnehmen";
+  el("aufnehmen").setAttribute("aria-pressed", String(laeuft));
+  el("sprechtext").disabled = laeuft;
+}
+
+// Bricht eine laufende Aufnahme ab, ohne sie zu bewerten.
+function verwerfeAufnahme() {
+  const a = aufnahme;
+  aufnahme = null;
+  if (a) a.beende();
+  zeigeAufnahme(false);
+}
+
+async function nimmAuf() {
+  const karte = aktuelle;
+  const a = { beende() {} };
+  aufnahme = a;
+  leereSprechen("Mikrofon wird geöffnet …");
+  let strom;
+  try {
+    // Rauschfilter verfälschen leise Laute wie th und s.
+    strom = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false },
+    });
+  } catch (e) {
+    if (aufnahme === a) verwerfeAufnahme();
+    leereSprechen();
+    throw new Error(e.name === "NotAllowedError"
+      ? "Der Browser darf das Mikrofon nicht benutzen. Erlaube es links neben der Adresse."
+      : "Es wurde kein Mikrofon gefunden.");
+  }
+  if (aufnahme !== a) { // inzwischen abgebrochen
+    strom.getTracks().forEach((spur) => spur.stop());
+    return;
+  }
+  const rekorder = new MediaRecorder(strom, { audioBitsPerSecond: 128000 });
+  const teile = [];
+  rekorder.ondataavailable = (e) => teile.push(e.data);
+  const ende = new Promise((fertig) => { rekorder.onstop = fertig; });
+  const uhr = setTimeout(() => a.beende(), MAX_AUFNAHME);
+  a.beende = () => {
+    clearTimeout(uhr);
+    if (rekorder.state !== "inactive") rekorder.stop();
+  };
+  rekorder.start();
+  zeigeAufnahme(true);
+  leereSprechen("Sprich jetzt. Klicke danach auf „Fertig“.");
+
+  await ende;
+  strom.getTracks().forEach((spur) => spur.stop());
+  if (aufnahme !== a) return;
+  zeigeAufnahme(false);
+  el("aufnehmen").disabled = true;
+  leereSprechen("Wird bewertet …");
+  try {
+    const ton = await alsPCM(new Blob(teile));
+    const [feld, zeile] = el("sprechtext").value.split(":");
+    const ergebnis = await api("POST", `karten/${karte.id}/aussprache?feld=${feld}&zeile=${zeile}`, ton);
+    if (aufnahme === a) zeigeLaute(ergebnis);
+  } catch (e) {
+    if (aufnahme === a) leereSprechen();
+    throw e;
+  } finally {
+    el("aufnehmen").disabled = false;
+    if (aufnahme === a) aufnahme = null;
+  }
+}
+
+// Das Modell braucht 16 kHz, mono, 16 Bit. Der Browser rechnet selbst um.
+async function alsPCM(blob) {
+  const kontext = new OfflineAudioContext(1, 1, 16000);
+  const ton = await kontext.decodeAudioData(await blob.arrayBuffer()).then(
+    (t) => t.getChannelData(0),
+    () => { throw new Error("Die Aufnahme ist zu kurz oder beschädigt."); },
+  );
+  const daten = new DataView(new ArrayBuffer(ton.length * 2));
+  ton.forEach((x, i) => daten.setInt16(2 * i, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return daten.buffer;
+}
+
+function zeigeLaute({ text, woerter }) {
+  const alle = woerter.flat();
+  const gute = alle.filter((l) => l.note === "gut").length;
+  el("sprechstatus").textContent = `„${text}“: ${gute} von ${alle.length} Lauten gut`;
+  el("laute").replaceChildren(...woerter.map((wort) => {
+    const gruppe = neuesElement("span", "wort");
+    gruppe.append(...wort.map(({ laut, note, gehoert }) => {
+      const e = neuesElement("span", "laut " + note, laut);
+      let hinweis = "✓";
+      if (note !== "gut") hinweis = gehoert ? `eher ${gehoert}` : "fehlt";
+      if (note === "unsicher") hinweis += "?";
+      e.append(neuesElement("small", "", hinweis));
+      return e;
+    }));
+    return gruppe;
+  }));
+}
+
+el("aufnehmen").onclick = () => {
+  if (aufnahme) aufnahme.beende();
+  else versuche(nimmAuf);
+};
+
+el("sprechtext").onchange = () => {
+  sprechfeld = el("sprechtext").value.split(":")[0];
+  verwerfeAufnahme();
+  leereSprechen();
 };
 
 document.addEventListener("keydown", (e) => {

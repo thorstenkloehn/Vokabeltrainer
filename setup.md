@@ -2,6 +2,7 @@
 
 Der Vokabeltrainer läuft auf deinem eigenen Rechner. Du bedienst ihn im Browser.
 Du brauchst dafür Linux (x86-64) und die Datei `vokabeltrainer`, sonst nichts.
+Nur das Üben der Aussprache braucht mehr (siehe Abschnitt 2).
 
 ## 1. Starten und stoppen
 
@@ -39,6 +40,28 @@ Beim Tippen gilt:
 
 - Groß und klein ist wichtig: `der kurs` ist falsch, `der Kurs` ist richtig.
 - Statt `ä ö ü ß` darfst du `ae oe ue ss` schreiben.
+
+### Aussprache üben
+
+Das geht nur, wenn die Lauterkennung eingerichtet ist. Wie das geht, steht in der
+[README.md](README.md#lauterkennung-aussprache).
+
+1. Prüfe zuerst die Karte. Darunter erscheint „Aussprache (amerikanisch)“.
+2. Wähle den **englischen** Text aus.
+3. Klicke auf „Aufnehmen“ und erlaube beim ersten Mal das Mikrofon.
+4. Sprich nur diesen Text und klicke auf „Fertig“. Nach 15 Sekunden stoppt die Aufnahme von selbst.
+
+| Anzeige | Bedeutung |
+|---|---|
+| grün, `✓` | gut gesprochen |
+| gelb, `eher s?` | unsicher, vielleicht klang es wie `s` |
+| rot, `eher s` | klang wie ein anderer Laut |
+| rot, `fehlt` | der Laut war nicht zu hören |
+
+- Text in Klammern sprichst du nicht mit.
+- Die Aussprache ändert nichts am Lernstand. Es zählt nur deine Bewertung mit `1` bis `4`.
+- Die Aufnahme bleibt auf deinem Rechner und wird nicht gespeichert.
+- Der Trainer kann sich irren. Sprich ein Wort mehrmals, bevor du einem roten Laut glaubst.
 
 ## 3. Karten anlegen
 

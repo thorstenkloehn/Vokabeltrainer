@@ -255,6 +255,17 @@ func (s *Speicher) Alle() ([]Karte, error) {
 	return ladeKarten(s.db, "ORDER BY id")
 }
 
+func (s *Speicher) Karte(id int) (Karte, error) {
+	karten, err := ladeKarten(s.db, "WHERE id = ?", id)
+	if err != nil {
+		return Karte{}, err
+	}
+	if len(karten) == 0 {
+		return Karte{}, errNichtGefunden
+	}
+	return karten[0], nil
+}
+
 func (s *Speicher) Neu(vorne, hinten, stapel string, jetzt time.Time) (Karte, error) {
 	k := Karte{Vorderseite: vorne, Rueckseite: hinten, Stapel: stapel,
 		Faktor: startFaktor, Faellig: jetzt}

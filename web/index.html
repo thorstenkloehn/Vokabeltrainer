@@ -30,6 +30,15 @@
       <button data-note="3">Gut <kbd>3</kbd></button>
       <button data-note="4">Einfach <kbd>4</kbd></button>
     </div>
+    <section id="sprechen" aria-labelledby="sprechenTitel" hidden>
+      <h3 id="sprechenTitel">Aussprache (amerikanisch)</h3>
+      <div class="sprechzeile">
+        <label>Englischer Text <select id="sprechtext"></select></label>
+        <button id="aufnehmen" type="button">🎤 Aufnehmen</button>
+      </div>
+      <p id="sprechstatus" role="status"></p>
+      <div id="laute"></div>
+    </section>
     <p id="fertig" hidden></p>
   </section>
 

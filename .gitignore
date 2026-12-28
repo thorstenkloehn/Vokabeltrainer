@@ -7,3 +7,8 @@
 
 # Fertiges Programm
 /vokabeltrainer
+
+# Lauterkennung: Modell, ONNX Runtime und fertiges Programm
+/modelle/
+/lauterkennung/onnxruntime/
+/lauterkennung/lauterkennung
