@@ -109,3 +109,15 @@ Wichtig:
 | `go: Kommando nicht gefunden` | `export PATH=$PATH:/usr/local/go/bin` ausführen |
 | `go.mod requires go >= 1.27.5` | eine neuere Go-Version installieren |
 | `inconsistent vendoring` | `go mod vendor` ausführen (mit Internet) |
+
+## Welche Datei macht was?
+
+| Datei | Aufgabe |
+|---|---|
+| `main.go` | Start und Einstellungen |
+| `handler.go` | Anfragen aus dem Browser |
+| `karte.go` | berechnet, wann eine Karte wiederkommt |
+| `import.go` | liest Lückentexte |
+| `speicher.go` | Datenbank und Sicherungen |
+| `web/` | die Oberfläche im Browser |
+| `vendor/` | Quellcode der fremden Pakete |

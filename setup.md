@@ -117,37 +117,4 @@ Stoppe den Trainer. Kopiere `vokabeltrainer` und `karten.db` in einen Ordner auf
 ## 7. Programm neu bauen
 
 Das ist nur nötig, wenn du den Code oder etwas in `web/` geändert hast.
-Du brauchst Go ab Version 1.27.5 von <https://go.dev/dl/>, installiert in `/usr/local/go`.
-
-```sh
-cd ~/Vokabeltrainer
-export PATH=$PATH:/usr/local/go/bin
-go test ./...
-CGO_ENABLED=0 GOAMD64=v1 GOOS=linux GOARCH=amd64 go build -o vokabeltrainer
-```
-
-Die Tests sind in Ordnung, wenn `ok` erscheint. Starte den Trainer danach neu.
-
-### Ohne Internet bauen
-
-Im Ordner `vendor/` liegt der Quellcode aller fremden Pakete, auch von SQLite.
-Go benutzt ihn automatisch. Du kannst das Programm deshalb ohne Internet bauen,
-auch wenn es die Pakete online einmal nicht mehr gibt. Lösche den Ordner nicht.
-
-Nur wenn du die Pakete in `go.mod` geändert hast, musst du ihn erneuern (mit Internet):
-
-```sh
-cd ~/Vokabeltrainer && /usr/local/go/bin/go mod vendor
-```
-
-### Welche Datei macht was?
-
-| Datei | Aufgabe |
-|---|---|
-| `main.go` | Start und Einstellungen |
-| `handler.go` | Anfragen aus dem Browser |
-| `karte.go` | berechnet, wann eine Karte wiederkommt |
-| `import.go` | liest Lückentexte |
-| `speicher.go` | Datenbank und Sicherungen |
-| `web/` | die Oberfläche im Browser |
-| `vendor/` | Quellcode der fremden Pakete |
+Die Anleitung dazu, auch für das Bauen ohne Internet, steht in der [README.md](README.md#bauen).
