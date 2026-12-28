@@ -102,6 +102,17 @@ Wichtig:
 - Ändere in `vendor/` nichts von Hand. `go mod vendor` überschreibt den Ordner.
 - Committe `go.mod`, `go.sum` und `vendor/` immer zusammen.
 
+### Prüfen, ob ein Paket cgo braucht
+
+Die fremden Pakete kommen ohne cgo aus, also ohne C-Compiler. `modernc.org/sqlite` ist
+eine nach Go übersetzte Fassung von SQLite. Prüfe nach jedem Update, ob das so geblieben ist:
+
+```sh
+CGO_ENABLED=1 go list -deps -f '{{if and .CgoFiles (not .Standard)}}{{.ImportPath}}{{end}}' .
+```
+
+Kommt keine Ausgabe, ist alles in Ordnung. Sonst nennt der Befehl die Pakete, die cgo verwenden.
+
 ## Probleme beim Bauen
 
 | Meldung | Lösung |
